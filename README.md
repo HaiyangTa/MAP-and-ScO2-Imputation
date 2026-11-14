@@ -68,12 +68,7 @@ $$
 \mathrm{MAE} = \frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|
 $$
 
-**Mean Absolute Percentage Error (MAPE):**
 
-$$
-\mathrm{MAPE} = \frac{100\%}{n}\sum_{i=1}^{n}\frac{|y_i-\hat{y}_i|}{|y_i|+10^{-8}}
-$$
+where $y_i$ and $\hat{y}_i$ represent the ground-truth and imputed values at time point $i$, respectively, and $n$ is the total number of evaluated time points within the artificially generated gaps.
 
-where $y_i$ and $\hat{y}_i$ represent the ground-truth and imputed values at time point $i$, respectively, and $n$ is the total number of evaluated time points within the artificially generated gaps. The constant $10^{-8}$ is added to the denominator of MAPE to prevent division by zero.
-
-Both metrics were calculated using the aggregated predictions from all five test folds, considering only artificially masked time points with available ground-truth values.
+MAE were calculated using the aggregated predictions from all five test folds, considering only artificially masked time points with available ground-truth values.
