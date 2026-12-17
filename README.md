@@ -234,3 +234,13 @@ Tang, H., Sohrabi, S., Yu, P., & Liu, H. (2026). Conventional and Deep Learning 
   url     = {https://doi.org/10.3390/a19121107}
 }
 ```
+
+### License
+
+This repository is licensed under the PolyForm Noncommercial License 1.0.0.
+
+The source code is available for academic research, educational, and other permitted noncommercial purposes.
+
+Commercial use outside the scope of this license requires prior written permission from the copyright holder.
+
+See the [LICENSE](./LICENSE) file for full license terms.
