@@ -1,7 +1,7 @@
 # Conventional and Deep Learning Methods for MAP and ScO₂ Imputation
 
+[![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-orange)](./LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.3390%2Fa19121107-blue)](https://doi.org/10.3390/a19121107)
-
 This repository provides implementations of conventional and deep learning-based methods for imputing missing data in mean arterial pressure (MAP) and regional cerebral oxygen saturation (ScO₂) recordings, sampled at 0.2 Hz (one time point every five seconds).
 
 ### Repository Structure
