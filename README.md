@@ -72,3 +72,50 @@ $$
 where $y_i$ and $\hat{y}_i$ represent the ground-truth and imputed values at time point $i$, respectively, and $n$ is the total number of evaluated time points within the artificially generated gaps.
 
 MAE were calculated using the aggregated predictions from all five test folds, considering only artificially masked time points with available ground-truth values.
+
+
+
+### Citation
+
+If you find this repository, its implementations, or the associated research useful in your work, please cite our published article:
+
+**Paper:** Conventional and Deep Learning Imputation for Cerebral Autoregulation Analysis in Pediatric Cardiac Arrest
+
+**Journal:** Algorithms, 2026, 19(12), 1107.
+
+**DOI:** [10.3390/a19121107](https://doi.org/10.3390/a19121107)
+
+#### MDPI and ACS Style
+
+Tang, H.; Sohrabi, S.; Yu, P.; Liu, H. Conventional and Deep Learning Imputation for Cerebral Autoregulation Analysis in Pediatric Cardiac Arrest. *Algorithms* **2026**, *19*, 1107. https://doi.org/10.3390/a19121107
+
+#### AMA Style
+
+Tang H, Sohrabi S, Yu P, Liu H. Conventional and Deep Learning Imputation for Cerebral Autoregulation Analysis in Pediatric Cardiac Arrest. *Algorithms*. 2026;19(12):1107. https://doi.org/10.3390/a19121107
+
+#### Chicago/Turabian Style
+
+Tang, Haiyang, Salman Sohrabi, Priscilla Yu, and Hanli Liu. 2026. "Conventional and Deep Learning Imputation for Cerebral Autoregulation Analysis in Pediatric Cardiac Arrest." *Algorithms* 19, no. 12: 1107. https://doi.org/10.3390/a19121107
+
+#### APA Style
+
+Tang, H., Sohrabi, S., Yu, P., & Liu, H. (2026). Conventional and Deep Learning Imputation for Cerebral Autoregulation Analysis in Pediatric Cardiac Arrest. *Algorithms*, *19*(12), 1107. https://doi.org/10.3390/a19121107
+
+#### BibTeX
+
+```bibtex
+@article{tang2026imputation,
+  title   = {Conventional and Deep Learning Imputation for Cerebral
+             Autoregulation Analysis in Pediatric Cardiac Arrest},
+  author  = {Tang, Haiyang and Sohrabi, Salman and Yu, Priscilla
+             and Liu, Hanli},
+  journal = {Algorithms},
+  year    = {2026},
+  volume  = {19},
+  number  = {12},
+  pages   = {1107},
+  doi     = {10.3390/a19121107},
+  url     = {https://doi.org/10.3390/a19121107}
+}
+```
+
