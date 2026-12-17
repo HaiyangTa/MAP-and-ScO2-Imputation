@@ -43,15 +43,15 @@ Figure 1. The number of length-dependent (in min) data gaps of (a) ScO₂ and (b
 
 ### Problem Definition
 
-Given a multivariate time series $X \in \mathbb{R}^{T \times D}$, where $T$ represents the number of time points and $D$ represents the number of channels ($D = 2$ for MAP and ScO₂), the objective of imputation is to reconstruct missing values using conventional or deep learning-based methods.
+Given a multivariate time series $`X \in \mathbb{R}^{T \times D}`$, where $`T`$ represents the number of time points and $`D`$ represents the number of channels ($`D = 2`$ for MAP and ScO₂), the objective of imputation is to reconstruct missing values using conventional or deep learning-based methods.
 
-Let $X$ denote the time-series data containing missing values and $X_{\mathrm{gt}}$ denote the corresponding ground-truth data. The imputation function $f(X)$ aims to minimize the reconstruction error, expressed schematically as:
+Let $`X`$ denote the time-series data containing missing values and $`X_{\mathrm{gt}}`$ denote the corresponding ground-truth data. The imputation function $`f(X)`$ aims to minimize the reconstruction error, expressed schematically as:
 
-$$
+```math
 \min_f \mathcal{L} = \left\|f(X) - X_{\mathrm{gt}}\right\|_1
-$$
+```
 
-where $\|\cdot\|_1$ represents the L1 norm (sum of absolute errors).
+where $`\|\cdot\|_1`$ represents the L1 norm (sum of absolute errors).
 
 Since ground-truth values are unavailable for naturally occurring missing data, artificial gaps are introduced into observed portions of the recordings. Reconstruction errors are then calculated only at these artificially masked positions to evaluate imputation performance.
 
@@ -86,17 +86,17 @@ Two evaluation metrics were used: **mean absolute error (MAE)** and **mean absol
 
 **Mean Absolute Error (MAE):**
 
-$$
+```math
 \mathrm{MAE} = \frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|
-$$
+```
 
 **Mean Absolute Percentage Error (MAPE):**
 
-$$
+```math
 \mathrm{MAPE} = \frac{100}{n}\sum_{i=1}^{n}\left|\frac{y_i-\hat{y}_i}{y_i}\right|\%
-$$
+```
 
-where $y_i$ and $\hat{y}_i$ represent the ground-truth and imputed values at time point $i$, respectively, and $n$ is the total number of evaluated time points within the artificially generated gaps. The standard MAPE formula assumes nonzero ground-truth values.
+where $`y_i`$ and $`\hat{y}_i`$ represent the ground-truth and imputed values at time point $`i`$, respectively, and $`n`$ is the total number of evaluated time points within the artificially generated gaps. The standard MAPE formula assumes nonzero ground-truth values.
 
 MAE was calculated using the aggregated predictions from all five test folds, considering only artificially masked time points with available ground-truth values.
 
@@ -117,7 +117,7 @@ WTC was calculated using the PyCWT Python library (version 0.5.0b0) with the fol
 | Recording duration | 12 hours |
 | Time points per segment | 8,640 |
 | Mother wavelet | Complex Morlet |
-| Central frequency parameter ($\omega_0$) | 6 |
+| Central frequency parameter ($`\omega_0`$) | 6 |
 | Number of wavelet scales | 145 |
 | Wavelet scale range | 10–40,960 seconds |
 | Scale resolution | 1/12 octave |
@@ -144,56 +144,38 @@ Two complementary evaluation metrics were used to quantify the similarity betwee
 
 **1. WTC Pixel-wise Mean Absolute Error (MAE)**
 
-Let $\mathrm{WTC}_{\mathrm{truth}}$ and $\mathrm{WTC}_{\mathrm{rec}}$ denote the ground-truth and reconstructed WTC maps, respectively.
+Let $`\mathrm{WTC}_{\mathrm{truth}}`$ and $`\mathrm{WTC}_{\mathrm{rec}}`$ denote the ground-truth and reconstructed WTC maps, respectively.
 
 The pixel-wise WTC reconstruction error is defined as:
 
-$$
-\mathrm{MAE}_{\mathrm{WTC}} =
-\frac{
-\sum_{f=1}^{F}\sum_{t=1}^{T}
-M(f,t)
-\left|
-\mathrm{WTC}_{\mathrm{rec}}(f,t)
--
-\mathrm{WTC}_{\mathrm{truth}}(f,t)
-\right|
-}{
-\sum_{f=1}^{F}\sum_{t=1}^{T}M(f,t)
-}
-$$
+```math
+\mathrm{MAE}_{\mathrm{WTC}} = \frac{ \sum_{f=1}^{F}\sum_{t=1}^{T} M(f,t) \left| \mathrm{WTC}_{\mathrm{rec}}(f,t) - \mathrm{WTC}_{\mathrm{truth}}(f,t) \right| }{ \sum_{f=1}^{F}\sum_{t=1}^{T}M(f,t) }
+```
 
 where:
 
-- $F$ is the number of frequency or scale bins.
-- $T$ is the number of time points.
-- $M(f,t)$ is a binary mask identifying reliable time-frequency regions after excluding boundary-affected regions determined by the cone of influence (COI).
+- $`F`$ is the number of frequency or scale bins.
+- $`T`$ is the number of time points.
+- $`M(f,t)`$ is a binary mask identifying reliable time-frequency regions after excluding boundary-affected regions determined by the cone of influence (COI).
 
-A lower $\mathrm{MAE}_{\mathrm{WTC}}$ indicates greater pixel-wise reconstruction accuracy.
+A lower $`\mathrm{MAE}_{\mathrm{WTC}}`$ indicates greater pixel-wise reconstruction accuracy.
 
 **2. Structural Similarity Index Measure (SSIM)**
 
 SSIM evaluates the structural similarity between two WTC maps by considering their local means, variances, and covariance.
 
-For two corresponding local regions $x$ and $y$ in the ground-truth and reconstructed WTC maps, SSIM is defined as:
+For two corresponding local regions $`x`$ and $`y`$ in the ground-truth and reconstructed WTC maps, SSIM is defined as:
 
-$$
-\mathrm{SSIM}(x,y)=
-\frac{
-(2\mu_x\mu_y+C_1)
-(2\sigma_{xy}+C_2)
-}{
-(\mu_x^2+\mu_y^2+C_1)
-(\sigma_x^2+\sigma_y^2+C_2)
-}
-$$
+```math
+\mathrm{SSIM}(x,y)= \frac{ (2\mu_x\mu_y+C_1) (2\sigma_{xy}+C_2) }{ (\mu_x^2+\mu_y^2+C_1) (\sigma_x^2+\sigma_y^2+C_2) }
+```
 
 where:
 
-- $\mu_x$ and $\mu_y$ are the local mean values.
-- $\sigma_x^2$ and $\sigma_y^2$ are the local variances.
-- $\sigma_{xy}$ is the local covariance.
-- $C_1$ and $C_2$ are constants introduced for numerical stability.
+- $`\mu_x`$ and $`\mu_y`$ are the local mean values.
+- $`\sigma_x^2`$ and $`\sigma_y^2`$ are the local variances.
+- $`\sigma_{xy}`$ is the local covariance.
+- $`C_1`$ and $`C_2`$ are constants introduced for numerical stability.
 
 Before computing SSIM, boundary-affected regions identified by the COI are set to zero in both WTC maps.
 
